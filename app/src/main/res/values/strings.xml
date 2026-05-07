@@ -76,7 +76,14 @@
 
     <!-- clear cart dialog -->
     <string name="clear_cart_dialog_title">Clear cart?</string>
-    <string name="clear_card_dialog_text">Are you sure you want to remove all items from your cart?</string>
-    <string name="button_confirm_clear_cart_title">Confirm</string>
-    <string name="button_cancel_clear_cart_title">Cancel</string>
+    <string name="clear_cart_dialog_text">Are you sure you want to remove all items from your cart?</string>
+    <string name="clear_cart_dialog_confirm_button">Clear</string>
+    <string name="clear_cart_dialog_dismiss_button">Cancel</string>
+    <string name="clear_cart_icon_description">Clear all items from cart</string>
+
+    <!-- delete order dialog -->
+    <string name="delete_order_dialog_title">Delete Order?</string>
+    <string name="delete_order_dialog_text">Are you sure you want to delete this order? This action cannot be undone.</string>
+    <string name="delete_order_dialog_confirm_button">Delete</string>
+    <string name="delete_order_dialog_dismiss_button">Cancel</string>
 </resources>

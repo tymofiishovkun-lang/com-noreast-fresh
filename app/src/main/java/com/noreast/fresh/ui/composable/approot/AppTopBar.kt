@@ -53,7 +53,7 @@ fun AppTopBar(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Delete,
-                        contentDescription = "Clear Cart",
+                        contentDescription = stringResource(R.string.clear_cart_icon_description),
                         modifier = Modifier.size(24.dp),
                         tint = if (isCartNotEmpty)
                             MaterialTheme.colorScheme.onPrimary

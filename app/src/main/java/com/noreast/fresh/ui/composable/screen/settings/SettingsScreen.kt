@@ -84,13 +84,14 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
             colors = CardDefaults.cardColors(containerColor = XQLISurface),
             elevation = CardDefaults.cardElevation(2.dp)
         ) {
+            val supportLink = stringResource(R.string.customer_support_link)
             SettingsRow(
                 icon = Icons.Default.Phone,
                 label = stringResource(R.string.settings_screen_customer_support_label),
-                value = stringResource(R.string.customer_support_link),
+                value = supportLink,
                 isClickable = true,
                 onClick = {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(stringResource(R.string.customer_support_link)))
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(supportLink))
                     context.startActivity(intent)
                 }
             )

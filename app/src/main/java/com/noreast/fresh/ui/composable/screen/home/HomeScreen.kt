@@ -97,21 +97,6 @@ private fun HomeContent(
     var selectedCategory by remember { mutableStateOf<ProductCategory?>(null) }
 
     Column(modifier = modifier.fillMaxSize().background(XQLIBackground)) {
-        // Top bar
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column {
-                Text(text = "NorEast Fresh", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = XQLIPrimary)
-                Text(text = "Fresh produce daily", fontSize = 12.sp, color = XQLIMuted)
-            }
-            IconButton(onClick = { showSearch = !showSearch }) {
-                Icon(Icons.Default.Search, contentDescription = "Search", tint = XQLIPrimary)
-            }
-        }
-
         if (showSearch) {
             OutlinedTextField(
                 value = searchQuery,

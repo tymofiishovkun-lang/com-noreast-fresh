@@ -10,17 +10,25 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -29,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.noreast.fresh.R
 import com.noreast.fresh.data.entity.OrderEntity
+import com.noreast.fresh.ui.composable.approot.DeleteOrderDialog
 import com.noreast.fresh.ui.composable.shared.XQLIContentWrapper
 import com.noreast.fresh.ui.composable.shared.XQLIEmptyView
 import com.noreast.fresh.ui.state.DataUiState
@@ -48,17 +57,30 @@ fun OrdersScreen(
     viewModel: OrderViewModel = koinViewModel(),
 ) {
     val ordersState by viewModel.ordersState.collectAsState()
+    var orderToDelete by remember { mutableStateOf<OrderEntity?>(null) }
 
     OrdersContent(
         ordersState = ordersState,
         modifier = modifier,
+        onDeleteClick = { orderToDelete = it }
     )
+
+    orderToDelete?.let { order ->
+        DeleteOrderDialog(
+            onConfirm = {
+                viewModel.deleteOrder(order.orderNumber)
+                orderToDelete = null
+            },
+            onDismiss = { orderToDelete = null }
+        )
+    }
 }
 
 @Composable
 private fun OrdersContent(
     ordersState: DataUiState<List<OrderEntity>>,
     modifier: Modifier = Modifier,
+    onDeleteClick: (OrderEntity) -> Unit,
 ) {
     Column(modifier = modifier.fillMaxSize().background(XQLIBackground)) {
 
@@ -73,7 +95,10 @@ private fun OrdersContent(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(data, key = { it.orderNumber }) { order ->
-                        OrderCard(order = order)
+                        OrderCard(
+                            order = order,
+                            onDeleteClick = { onDeleteClick(order) }
+                        )
                     }
                 }
             },
@@ -88,7 +113,10 @@ private fun OrdersContent(
 }
 
 @Composable
-private fun OrderCard(order: OrderEntity) {
+private fun OrderCard(
+    order: OrderEntity,
+    onDeleteClick: () -> Unit,
+) {
     val dateFormatter = DateTimeFormatter.ofPattern("dd MMM yyyy, HH:mm")
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -106,8 +134,21 @@ private fun OrderCard(order: OrderEntity) {
                     text = stringResource(R.string.order_number, order.orderNumber),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
-                    color = XQLIPrimary
+                    color = XQLIPrimary,
+                    modifier = Modifier.weight(1f)
                 )
+                IconButton(
+                    onClick = onDeleteClick,
+                    modifier = Modifier.size(24.dp).padding(end = 4.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = "Delete Order",
+                        tint = XQLIMuted,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.padding(horizontal = 4.dp))
                 Surface(
                     shape = RoundedCornerShape(20.dp),
                     color = XQLIAccent.copy(alpha = 0.15f)
